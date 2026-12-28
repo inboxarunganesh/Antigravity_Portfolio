@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arun Ganesh — Software &amp; Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Arun Ganesh, a Chennai-based software and frontend developer building clean, responsive web applications and websites."
+    />
+    <meta name="author" content="Arun Ganesh" />
+    <meta property="og:title" content="Arun Ganesh — Software &amp; Web Developer" />
+    <meta
+      property="og:description"
+      content="Software and frontend developer based in Chennai, India. Open to full-time developer roles."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ag-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dk');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arun Ganesh",
+        "jobTitle": "Software & Web Developer",
+        "email": "mailto:inboxarunganesh@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/inboxarunganesh",
+          "https://www.linkedin.com/in/arun-ganesh-a2471a206/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
