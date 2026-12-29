@@ -1,7 +1,9 @@
 import { Download, ExternalLink, FileText } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { GithubIcon, LinkedinIcon, MailIcon } from '../components/BrandIcons'
 import { ContactSection } from '../components/ContactSection'
 import { ExperienceTimeline } from '../components/ExperienceTimeline'
+import { GitHubCity } from '../components/GitHubCity'
 import { PageMeta } from '../components/PageMeta'
 import { Reveal } from '../components/Reveal'
 import { ToolIcon } from '../components/ToolIcons'
@@ -21,10 +23,27 @@ const TOC_ITEMS = [
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'toolkit', label: 'Toolkit' },
+  { id: 'github', label: 'GitHub' },
   { id: 'objectives', label: 'Objectives' },
 ] as const
 
 export function AboutPage({ onNotify }: AboutPageProps) {
+  const [activeToc, setActiveToc] = useState<string>('journey')
+
+  useEffect(() => {
+    const onScroll = () => {
+      const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 280)
+      let current: string = TOC_ITEMS[0].id
+      for (const item of TOC_ITEMS) {
+        const el = document.getElementById(item.id)
+        if (el && el.offsetTop <= marker) current = item.id
+      }
+      setActiveToc(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
     <>
       <PageMeta
@@ -126,21 +145,28 @@ export function AboutPage({ onNotify }: AboutPageProps) {
       {/* Hairline divider + Sticky TOC + Long-form sections */}
       <div className="site-container border-t border-[var(--ln)] pt-14 pb-10">
         <div className="grid grid-cols-1 min-[1001px]:grid-cols-[200px_minmax(0,1fr)] gap-12 items-start">
-          {/* Sticky left TOC */}
+          {/* Sticky left TOC matching reference active indicator bar */}
           <aside className="hidden min-[1001px]:block sticky top-28" aria-label="On this page">
             <p className="text-[13px] font-medium text-[var(--t3)] mb-3">
               On this page
             </p>
-            <nav className="flex flex-col gap-2 text-[14.5px]">
-              {TOC_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className="text-[var(--t2)] hover:text-[var(--ink)] transition-colors py-0.5"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <nav className="flex flex-col text-[14.5px] border-l border-[var(--ln)]">
+              {TOC_ITEMS.map((item) => {
+                const isActive = activeToc === item.id
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className={`-ml-px pl-3.5 py-1.5 border-l-[2px] transition-colors ${
+                      isActive
+                        ? 'border-[var(--ink)] text-[var(--ink)] font-medium'
+                        : 'border-transparent text-[var(--t2)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
             </nav>
           </aside>
 
@@ -263,6 +289,9 @@ export function AboutPage({ onNotify }: AboutPageProps) {
                 </div>
               </Reveal>
             </section>
+
+            {/* Interactive 3D Isometric GitHub City matching reference screenshot */}
+            <GitHubCity />
 
             {/* Career Objectives */}
             <section id="objectives" aria-labelledby="about-objectives-heading">
