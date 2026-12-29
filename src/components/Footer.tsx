@@ -1,4 +1,5 @@
 import { FileText } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { NAV_ITEMS, PROFILE } from '../data/portfolio'
 import { GithubIcon, LinkedinIcon, MailIcon } from './BrandIcons'
 
@@ -6,7 +7,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="pb-10 max-[760px]:pb-28 pt-2">
+    <footer className="pb-10 max-[760px]:pb-28 pt-4">
       <div className="site-container">
         <div
           className="rounded-[16px] border border-[var(--ln)] px-8 max-[760px]:px-5 pt-9 pb-7"
@@ -14,11 +15,11 @@ export function Footer() {
         >
           {/* Top Row: Identity + Social Icons */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
+            <Link to="/" className="flex items-center gap-4 group">
               <img
                 src={PROFILE.portraitPath}
                 alt={PROFILE.name}
-                className="w-16 h-16 rounded-[12px] object-cover object-top border border-[var(--ln)] shrink-0"
+                className="w-16 h-16 rounded-[12px] object-cover object-top border border-[var(--ln)] shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <div>
                 <p className="text-[18px] leading-[24px] font-medium text-[var(--ink)] tracking-[-0.015em]">
@@ -28,7 +29,7 @@ export function Footer() {
                   {PROFILE.shortRole} · {PROFILE.location}
                 </p>
               </div>
-            </div>
+            </Link>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <a
@@ -75,20 +76,14 @@ export function Footer() {
           <div className="mt-8 pt-6 border-t border-[var(--ln)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px]">
             <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">
               {NAV_ITEMS.map((item) => (
-                <a
+                <Link
                   key={item.id}
-                  href={item.href}
+                  to={item.to}
                   className="text-[var(--t2)] hover:text-[var(--ink)] transition-colors"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
-                className="text-[var(--t2)] hover:text-[var(--ink)] transition-colors"
-              >
-                Contact
-              </a>
             </nav>
             <p className="text-[var(--t3)]">
               © {CURRENT_YEAR} {PROFILE.name}, {PROFILE.city}

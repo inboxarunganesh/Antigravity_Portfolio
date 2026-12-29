@@ -1,123 +1,41 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Download } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { HERO, PROFILE } from '../data/portfolio'
 import { GithubIcon, LinkedinIcon, MailIcon } from './BrandIcons'
+import { HeroOrbit } from './HeroOrbit'
 
 export function Hero() {
   return (
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-[100svh] max-[760px]:min-h-[auto] flex flex-col justify-center items-center overflow-x-clip pt-28 pb-16 max-[760px]:pt-28 max-[760px]:pb-10"
+      className="relative min-h-[100svh] max-[760px]:min-h-[82svh] flex flex-col justify-center items-center overflow-hidden pt-24 pb-16 max-[760px]:pt-24 max-[760px]:pb-12"
     >
       {/* Subtle monochrome ambient dot field */}
       <div className="hero-field" aria-hidden="true" />
 
-      {/* Subtle floating edge cards (desktop only — strictly real facts, no fake metrics) */}
+      {/* Continuous clockwise circular orbital ring with scroll-velocity speed boost */}
+      <HeroOrbit />
+
+      {/* Soft halo backing ensures headline contrast stays effortless over orbiting items */}
       <div
-        className="pointer-events-none select-none hidden xl:block absolute inset-0 max-w-[1320px] mx-auto"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(780px,92vw)] h-[min(460px,62vh)] rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, var(--bg) 36%, color-mix(in srgb, var(--bg) 82%, transparent) 62%, transparent 100%)',
+          zIndex: 5,
+        }}
         aria-hidden="true"
-      >
-        {/* Top-left mini preview of real Decimerix project */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 0.92, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-8 top-[24%] float-a"
-        >
-          <div
-            className="w-[156px] rounded-[12px] p-2 border border-[var(--ln)]"
-            style={{
-              backgroundColor: 'var(--card)',
-              boxShadow: 'var(--sh)',
-            }}
-          >
-            <img
-              src="/images/decimerix-hero.png"
-              alt=""
-              className="w-full h-[90px] object-cover object-top rounded-[7px]"
-            />
-            <div className="mt-2 px-0.5 flex items-center justify-between text-[12px] text-[var(--t2)]">
-              <span className="font-medium text-[var(--ink)]">Decimerix</span>
-              <span>Live</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Bottom-left minimal code tile */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 0.9, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-16 bottom-[21%] float-b"
-        >
-          <div
-            className="rounded-[12px] px-4 py-3.5 text-[13px] leading-[20px] border border-[var(--ln)]"
-            style={{
-              backgroundColor: 'var(--pan)',
-              color: 'var(--pan-text)',
-              boxShadow: 'var(--sh)',
-            }}
-          >
-            <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--pan-muted)] mb-1">
-              Core stack
-            </div>
-            <div className="font-medium">C · C++ · Java · JS</div>
-          </div>
-        </motion.div>
-
-        {/* Top-right location tile */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 0.9, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute right-14 top-[26%] float-b"
-        >
-          <div
-            className="rounded-[12px] px-4 py-3.5 text-[13px] leading-[20px] border border-[var(--ln)]"
-            style={{
-              backgroundColor: 'var(--card)',
-              boxShadow: 'var(--sh)',
-            }}
-          >
-            <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--t3)] mb-1">
-              Based in
-            </div>
-            <div className="font-medium text-[var(--ink)]">{PROFILE.location}</div>
-          </div>
-        </motion.div>
-
-        {/* Bottom-right availability tile */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 0.92, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute right-10 bottom-[22%] float-a"
-        >
-          <div
-            className="w-[152px] rounded-[12px] p-3.5 border border-[var(--ln)]"
-            style={{
-              backgroundColor: 'var(--card)',
-              boxShadow: 'var(--sh)',
-            }}
-          >
-            <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--t3)] mb-1">
-              Availability
-            </div>
-            <div className="text-[13px] leading-[19px] font-medium text-[var(--ink)]">
-              Full-time developer roles
-            </div>
-          </div>
-        </motion.div>
-      </div>
+      />
 
       {/* Centered Editorial Copy */}
-      <div className="site-container relative z-10 text-center max-w-[740px]">
+      <div className="site-container relative z-10 text-center max-w-[720px]">
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="hero-headline font-editorial text-[clamp(50px,7.5vw,82px)] leading-[1.02] tracking-[-0.025em] text-[var(--ink)] mx-auto"
+          className="hero-headline font-editorial text-[clamp(48px,7.2vw,80px)] leading-[1.03] tracking-[-0.025em] text-[var(--ink)] mx-auto"
         >
           {HERO.headlineLines.map((line, lineIdx) => (
             <span key={lineIdx} className="block">
@@ -137,7 +55,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 text-[18px] max-[760px]:text-[16.5px] leading-[29px] max-[760px]:leading-[26px] text-[var(--t2)] max-w-[540px] mx-auto"
+          className="mt-5 text-[18px] max-[760px]:text-[16px] leading-[28px] max-[760px]:leading-[25px] text-[var(--t2)] max-w-[520px] mx-auto"
         >
           {HERO.subtitle}
         </motion.p>
@@ -149,7 +67,7 @@ export function Hero() {
           transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
-          <a href="#projects" className="btn-primary group">
+          <Link to="/projects" className="btn-primary group">
             <span>{HERO.primaryCta}</span>
             <ArrowRight
               size={16}
@@ -157,18 +75,18 @@ export function Hero() {
               className="transition-transform duration-300 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
-          </a>
-          <a href="#contact" className="btn-secondary">
+          </Link>
+          <Link to="/about" className="btn-secondary">
             <span>{HERO.secondaryCta}</span>
-          </a>
+          </Link>
         </motion.div>
 
-        {/* Subtle Social + Resume Row */}
+        {/* Socials + Resume Row */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
+          transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
         >
           <a
             href={PROFILE.github}

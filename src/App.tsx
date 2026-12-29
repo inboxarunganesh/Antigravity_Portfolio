@@ -1,23 +1,23 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AboutSection } from './components/AboutSection'
-import { ContactSection } from './components/ContactSection'
-import { EducationSection } from './components/EducationSection'
-import { ExperienceSection } from './components/ExperienceSection'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
-import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
-import { ProjectsSection } from './components/ProjectsSection'
-import { SkillsSection } from './components/SkillsSection'
-import { NAV_ITEMS } from './data/portfolio'
-import { useScrollState } from './hooks/useActiveSection'
+import { ScrollManager } from './components/ScrollManager'
+import { ScrollToTop } from './components/ScrollToTop'
 import { useTheme } from './hooks/useTheme'
+import { AboutPage } from './pages/AboutPage'
+import { ContactPage } from './pages/ContactPage'
+import { ExperiencePage } from './pages/ExperiencePage'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
+import { ProjectsPage } from './pages/ProjectsPage'
 
 export function App() {
+  const location = useLocation()
   const { theme, toggleTheme } = useTheme()
-  const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), [])
-  const { activeId, isTight } = useScrollState(sectionIds)
   const [toast, setToast] = useState<string | null>(null)
   const timerRef = useRef<number | null>(null)
 
@@ -41,7 +41,9 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div className="min-h-[100svh] flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+        <ScrollManager />
+
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:px-4 focus:py-2 focus:bg-[var(--ink)] focus:text-[var(--ink-fg)]"
@@ -49,24 +51,38 @@ export function App() {
           Skip to content
         </a>
 
-        <Navbar
-          activeId={activeId}
-          isTight={isTight}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-        />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-        <main id="main-content" className="overflow-x-clip">
-          <Hero />
-          <AboutSection onNotify={notify} />
-          <ExperienceSection />
-          <ProjectsSection />
-          <SkillsSection />
-          <EducationSection />
-          <ContactSection onNotify={notify} />
+        <main id="main-content" className="flex-1 overflow-x-clip">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Routes location={location}>
+                <Route path="/" element={<HomePage onNotify={notify} />} />
+                <Route path="/about" element={<AboutPage onNotify={notify} />} />
+                <Route path="/projects" element={<ProjectsPage onNotify={notify} />} />
+                <Route
+                  path="/projects/:slug"
+                  element={<ProjectDetailPage onNotify={notify} />}
+                />
+                <Route
+                  path="/experience"
+                  element={<ExperiencePage onNotify={notify} />}
+                />
+                <Route path="/contact" element={<ContactPage onNotify={notify} />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </motion.div>
+          </AnimatePresence>
         </main>
 
         <Footer />
+        <ScrollToTop />
 
         {/* Subtle toast notification */}
         <AnimatePresence>

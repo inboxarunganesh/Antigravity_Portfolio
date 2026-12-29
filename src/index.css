@@ -432,8 +432,8 @@ html.theme-spread::view-transition-new(root) {
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 44px;
-  animation: marquee-scroll 38s linear infinite;
+  gap: 0;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .marquee-mask:hover .marquee-track {
@@ -478,6 +478,56 @@ html.theme-spread::view-transition-new(root) {
 
 .float-b {
   animation: float-slow-b 8.5s ease-in-out infinite;
+}
+
+/* Hero orbital edge feathering masks outer orbit items softly behind center copy */
+.hero-edge-fade-l {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 45%, transparent 100%);
+  z-index: 4;
+}
+
+.hero-edge-fade-r {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  pointer-events: none;
+  background: linear-gradient(270deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 45%, transparent 100%);
+  z-index: 4;
+}
+
+.hero-edge-fade-b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 82%, transparent) 48%, transparent 100%);
+  z-index: 4;
+}
+
+/* Tilted portrait card on /about */
+.portrait-tilt {
+  transform: rotate(2.75deg);
+  transition: transform 0.5s var(--out), box-shadow 0.5s var(--out);
+}
+
+.portrait-tilt:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+@media (max-width: 900px) {
+  .portrait-tilt {
+    transform: rotate(0deg);
+  }
 }
 
 /* Focus accessibility */

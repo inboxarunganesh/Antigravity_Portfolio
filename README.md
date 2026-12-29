@@ -1,45 +1,36 @@
-# Arun Ganesh — Personal Developer Portfolio
+# Arun Ganesh — Multi-Page Developer Portfolio
 
-A clean, monochrome editorial developer portfolio built with **React**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide Icons**.
+An animated, multi-page editorial developer portfolio inspired by `ragulsundaram.com`, built with **React**, **TypeScript**, **React Router**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide Icons**.
 
-## Features
+## Routes
 
-- Light mode default with a smooth circular **Dark mode toggle** (View Transitions API + `localStorage` persistence).
-- Strictly monochrome UI chrome so real project screenshots bring all the color.
-- Bundled **Instrument Serif** (display headlines) and **Fustat** (UI, section headings, prose) fonts for zero layout shift.
-- Floating frosted-glass pill navigation bar that collapses on scroll and docks to the bottom edge on mobile.
-- Expandable experience rows, interactive tabbed project showcase with blur-to-reveal live links, categorized skills with marquee, education table, one-click email copy toast, and resume PDF download.
-- Respects `prefers-reduced-motion` and accessible keyboard/focus states.
+- **`/`** — Home (clockwise orbital Hero with scroll-velocity speed boost, concise About preview, Experience preview with `2winclouds` logo, tabbed Projects preview, Technical Skills, separate Toolkit infinite marquee, Contact CTA)
+- **`/about`** — Full About page (tilted portrait, sticky Table of Contents, journey & interests, animated vertical Experience timeline, Education table, 2-column detailed Toolkit list, career objective)
+- **`/projects`** — Alternating 2-column Projects showcase
+- **`/projects/:slug`** — Dedicated project detail pages (`/projects/decimerix`, `/projects/2winclouds`, `/projects/sri-sumangali`)
+- **`/experience`** — Full vertical Experience timeline (`Freelance Web Developer / Consultant`, `2winclouds` Consultant & Intern with official logo)
+- **`/contact`** — Direct contact info, copy-email button, social links, and Resume download
 
 ## Updating Portfolio Content
 
-All portfolio copy, links, experience, projects, skills, and education live in a single typed file:
+All copy, links, experience, projects, skills, toolkit items, and education live in one typed file:
 
 - `src/data/portfolio.ts`
 
-To update assets:
+Assets:
 
-- Portrait photo: replace `public/images/arun-portrait.jpeg`
-- Project previews: add/replace images in `public/images/` and reference them in `PROJECTS`
-- Resume PDF: replace `public/resume/Arun_Ganesh_Resume.pdf`
+- Portrait photo: `public/images/arun-portrait.jpeg`
+- Company logo: `public/images/2winclouds-logo.png`
+- Project previews: `public/images/`
+- Resume PDF: `public/resume/Arun_Ganesh_Resume.pdf`
 
-## Development
+## Development & Production
 
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build & Lint
-
-```bash
 npm run lint
 npm run build
-npm run preview
 ```
 
-## Deploying to Vercel
-
-1. Push this repository to GitHub.
-2. Import the repository into [Vercel](https://vercel.com/).
-3. Vercel will automatically detect **Vite** (`vercel.json` is already included) and deploy `dist/`.
+SPA fallback rewrites for nested routes (e.g., refreshing `/projects/decimerix`) are already configured in `vercel.json`.
