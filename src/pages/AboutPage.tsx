@@ -47,7 +47,7 @@ export function AboutPage({ onNotify }: AboutPageProps) {
   return (
     <>
       <PageMeta
-        title="About — Arun Ganesh"
+        title="Arun Ganesh - Sofware Developer"
         description="Background, engineering journey, experience timeline, education, and development toolkit of Arun Ganesh."
       />
 
