@@ -319,7 +319,7 @@ export function AboutPage({ onNotify }: AboutPageProps) {
                     className="btn-secondary h-10 px-4 text-[14px]"
                   >
                     <FileText size={15} strokeWidth={1.8} aria-hidden="true" />
-                    <span>View PD</span>
+                    <span>View PDF</span>
                     <ExternalLink size={13.5} aria-hidden="true" />
                   </a>
                 </div>
