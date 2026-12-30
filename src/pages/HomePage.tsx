@@ -16,7 +16,7 @@ export function HomePage({ onNotify }: HomePageProps) {
     <>
       <PageMeta
         title="Arun Ganesh — Software & Web Developer"
-        description="Portfolio of Arun Ganesh, a Chennai-based software and frontend developer building clean, responsive web applications and websites."
+        description="Portfolio of Arun Ganesh, a Chennai-based software and frontend developer building clean, responsive web applications and ."
       />
       <Hero />
       <AboutSection onNotify={onNotify} />
