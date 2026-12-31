@@ -239,6 +239,62 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'focused-year',
+    slug: 'focused-year',
+    tabLabel: 'FocusedYear',
+    title: 'FocusedYear',
+    role: 'Solo full-stack developer',
+    tagline: 'Full-stack personal life planner & productivity dashboard',
+    shortDescription:
+      'Personal 2027 planner web app to manage calendars, habits, goals, tasks, journals, finances, vision boards, and reflections—backed by Supabase PostgreSQL, Auth, and Row Level Security.',
+    overview:
+      'FocusedYear (My 2027) is a full-stack personal planning and productivity web application built to bring an entire year of planning, habit tracking, goal management, reflection, and personal finance into one calm workspace—hosted on Vercel and secured with Supabase.',
+    objective:
+      'Give individuals one cohesive, fast web application to plan their year, stay consistent with daily habits, break down long-term goals, and keep personal data synced securely across devices.',
+    problemStatement:
+      'Managing calendars, habits, tasks, notes, and personal expenses usually means bouncing between five disconnected apps with inconsistent UX and fragmented progress tracking.',
+    contributions: [
+      'Designed and built the complete frontend with React 19, TypeScript, Tailwind CSS v4, React Router v7, Framer Motion, and Recharts.',
+      'Architected a Supabase PostgreSQL backend with 20 tables across 3 SQL migrations, complete with Auth (sign up, login, password reset), triggers, and Row Level Security (RLS) policies.',
+      'Abstracted persistence behind a clean repository pattern supporting both cloud sync via Supabase and local-first IndexedDB storage using Dexie.js.',
+      'Implemented protected routing, light/dark/system themes, 7 accent presets, responsive layouts, and full JSON backup/restore plus .ics and CSV exports, deployed on Vercel.',
+    ],
+    keyFeatures: [
+      'Protected authentication flow backed by Supabase Auth and per-user Row Level Security.',
+      'Dashboard overview with live clock, annual progress timeline, KPI rings, habits checklist, and quick-add modals.',
+      '2027 Calendar (Year, Month drag-and-drop, Week, Day, Agenda), Birthdays, Reminders, and .ics calendar export.',
+      'Habit tracker with streaks, full-year heatmap, per-entry notes, Recharts comparisons, and milestone confetti.',
+      'Hierarchical Goals, drag-and-drop Kanban Tasks, rich-text Notes & Daily Reflections, Finance tracker with budget caps, Vision Board, Countdowns, and Achievements.',
+    ],
+    tech: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Supabase',
+      'PostgreSQL',
+      'Dexie.js',
+      'Recharts',
+      'Framer Motion',
+    ],
+    tools: ['VS Code', 'Git', 'GitHub', 'Vercel'],
+    liveUrl: 'https://my-planner-nu-two.vercel.app',
+    displayUrl: 'my-planner-nu-two.vercel.app',
+    githubUrl: 'https://github.com/inboxarunganesh/My-Planner',
+    image: '/images/my-planner-hero.jpg',
+    imageAlt: 'FocusedYear 2027 planner sign-in and feature overview screen',
+    gallery: [
+      {
+        src: '/images/my-planner-hero.jpg',
+        alt: 'FocusedYear botanical sign-in screen and 2027 feature overview',
+        caption:
+          'Authentication gate and overview highlighting 2027 planning, habit tracking, vision board, and Supabase RLS security.',
+      },
+    ],
+    category: 'Full-Stack Web App',
+    badgeMonogram: 'FY',
+    logo: '/images/focused-year-icon.png',
+  },
+  {
     id: 'decimerix',
     slug: 'decimerix',
     tabLabel: 'Decimerix',
