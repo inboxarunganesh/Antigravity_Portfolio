@@ -20,10 +20,10 @@ export function Hero() {
 
       {/* Soft halo backing ensures headline contrast stays effortless over orbiting items */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(780px,92vw)] h-[min(460px,62vh)] rounded-full"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(780px,94vw)] h-[min(480px,72vh)] max-[639px]:h-[min(560px,80vh)] rounded-full"
         style={{
           background:
-            'radial-gradient(ellipse at center, var(--bg) 36%, color-mix(in srgb, var(--bg) 82%, transparent) 62%, transparent 100%)',
+            'radial-gradient(ellipse at center, var(--bg) 42%, color-mix(in srgb, var(--bg) 86%, transparent) 66%, transparent 100%)',
           zIndex: 5,
         }}
         aria-hidden="true"
