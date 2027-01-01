@@ -18,7 +18,7 @@ export function ProjectsSection() {
       <div className="site-container">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 max-w-[1000px] mx-auto mb-10">
           <div>
-            <p className="eyebrow">Selected project</p>
+            <p className="eyebrow">Selected projects</p>
             <h2 id="projects-heading" className="mt-2 h2-section">
               Things I’ve built
             </h2>
